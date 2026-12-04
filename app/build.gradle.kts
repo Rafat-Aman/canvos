@@ -25,7 +25,8 @@ android {
         applicationId = "com.rafat.canvos"
         minSdk = 26
         targetSdk = 37
-        versionCode = 1
+        // CI passes its run number so every automatic build installs over the previous one.
+        versionCode = System.getenv("CANVOS_VERSION_CODE")?.toIntOrNull() ?: 1
         versionName = "1.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
