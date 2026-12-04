@@ -44,7 +44,9 @@ with that token, so you paste it once and you're in.
 
 ## Install
 
-1. Download `canvos-<version>.apk` from the [latest release](https://github.com/Rafat-Aman/canvos/releases/latest).
+1. Download [`canvos.apk`](https://github.com/Rafat-Aman/canvos/releases/latest/download/canvos.apk) from the
+   [latest release](https://github.com/Rafat-Aman/canvos/releases/latest). A new build is published automatically
+   after every push to `main`.
 2. Open it on your phone and allow installing from your browser or file manager when Android asks.
 3. In Canvas on the web, go to **Account → Settings → + New Access Token**. Give it a purpose
    (for example "Canvos") and an expiry date, then copy the token. Canvas shows it only once.
@@ -147,6 +149,11 @@ If you share a build for another school, change `applicationId` in `app/build.gr
 can't be confused with the official one.
 
 ### Publishing a release (maintainers)
+
+Every push to `main` runs the [CI workflow](.github/workflows/ci.yml): tests, lint, then a new GitHub release
+`build-<n>` with `canvos.apk` attached. With the four secrets below it's signed with the release key;
+without them it's a debug-signed build. For a named version, use the steps below.
+
 
 1. Bump `versionCode` and `versionName` in `app/build.gradle.kts`, and add the changes to
    [CHANGELOG.md](CHANGELOG.md) and `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt`.
